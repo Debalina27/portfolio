@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<portfolio>
+    <student>
+        <name>Debalina Das</name>
+        
+        <skills>
+            <skill>Python</skill>
+            <skill>Cybersecurity</skill>
+        </skills>
+
+        <projects>
+            <project>Credit Card Fraud Detection</project>
+            <project>IoT Water Quality Monitoring</project>
+        </projects>
+    </student>
+</portfolio>
