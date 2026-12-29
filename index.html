@@ -57,22 +57,24 @@
     <div class="content">
 
         <article class="project featured">
-            <img src="assets/detector-dashboard.webp" width="1200" height="752" alt="Detector dashboard after a scan: 4 failed logins, 1 targeted account, 1 source IP and no incidents, because the count was below the threshold.">
+            <img src="assets/detector-dashboard.webp" width="1200" height="752" alt="Detector dashboard with simulated attacks: 1 critical, 3 high and 2 medium alerts from 130 failed logins, and a chart of failed logins per hour.">
             <h3>Windows Brute-Force Detector</h3>
-            <p>Reads failed logins (Event ID 4625) from the Windows Security log and flags repeated attempts on the same account from the same IP address, the pattern MITRE ATT&amp;CK lists as T1110. Each incident is graded medium, high or critical and shown on a Streamlit dashboard, with JSON and CSV reports.</p>
-            <ul class="chips" aria-label="Built with"><li>Python</li><li>Streamlit</li><li>Pandas</li><li>Windows Event Logs</li></ul>
+            <p>Reads failed and successful logins (Event IDs 4625 and 4624) from the Windows Security log and looks for five attack patterns: brute force, slow brute force, password spraying, distributed attacks, and a login that succeeds after an attack. Alerts are mapped to MITRE ATT&amp;CK and shown on a Streamlit dashboard. An agent can keep watching the log and announces each attack once.</p>
+            <p class="note">Brute-force detection was tested on real Windows events, the other four rules on simulated ones. The screenshot shows simulated attacks.</p>
+            <ul class="chips" aria-label="Built with"><li>Python</li><li>Windows Event Logs</li><li>SQLite</li><li>Streamlit</li><li>pytest</li><li>GitHub Actions</li></ul>
             <a href="https://github.com/Debalina27/Windows-BruteForce-Detector" target="_blank" rel="noopener">View the detector on GitHub</a>
 <div class="demo" id="demo" data-level="none">
         <h4>Try the detection rule</h4>
-        <p>Five failed logins in five minutes raises an alert. Keep failing and it gets worse.</p>
+        <p>Five failed logins in five minutes raises an alert. Then log in successfully and see what changes.</p>
         <div class="meter" id="meter" aria-hidden="true"></div>
-        <div class="scale" aria-hidden="true"><span>5 Medium</span><span>8 High</span><span>11 Critical</span></div>
+        <div class="scale" aria-hidden="true"><span>5 Medium</span><span>8 High</span></div>
         <p class="verdict" id="verdict" role="status">No failed logins yet.</p>
         <div class="demo-actions">
             <button type="button" id="fail">Fail a login</button>
+            <button type="button" id="succeed" class="quiet">Log in successfully</button>
             <button type="button" id="reset" class="quiet">Start over</button>
         </div>
-        <p class="note">A simulation in your browser. It uses the same thresholds as the real tool.</p>
+        <p class="note">A simulation in your browser. It uses the same default limits as the real tool, for a login from another computer.</p>
     </div>
         </article>
 
@@ -86,7 +88,6 @@
             <h3>TRACE: Explainable Credit Risk for Thin-File Borrowers</h3>
             <p>An explainable deep learning model that scores credit risk for borrowers with little credit history. Built on DGraphFin, a dataset of real borrowers and the links between them, it scores each borrower from their own profile and their connections. It also shows who gains or loses when those links are used, and gives scores on a 300 to 900 scale with a loan-decision cut-off.</p>
             <ul class="chips" aria-label="Built with"><li>Python</li><li>Deep learning</li><li>Network analysis</li><li>Explainable AI</li><li>DGraphFin</li></ul>
-            <a href="https://github.com/Debalina27/TRACE-credit-risk" target="_blank" rel="noopener">View TRACE on GitHub</a>
         </article>
 
         <article class="project card">
@@ -98,9 +99,9 @@
         </article>
 
         <article class="project card">
-            <div class="media"><img src="assets/fraud-curve.webp" width="800" height="633" alt="Precision-recall curve from the fraud model's test set, average precision 0.751."></div>
+            <div class="media"><img src="assets/fraud-curve.webp" width="800" height="600" alt="Precision-recall curve from the fraud model's test set, average precision 0.75."></div>
             <h3>Credit Card Fraud Detection</h3>
-            <p>A Random Forest model built on about 100,000 transactions, split by date so it is always tested on later data. On the 14,999-transaction test set it caught 388 of 536 frauds, with 301 false alarms (ROC-AUC 0.95).</p>
+            <p>A Random Forest model built on about 100,000 transactions, split by time so it is always tested on later data. On the 14,999-transaction test set it caught 390 of 536 frauds, with 273 false alarms (ROC-AUC 0.94).</p>
             <ul class="chips" aria-label="Built with"><li>Python</li><li>Random Forest</li><li>feature engineering</li></ul>
             <a href="https://github.com/Debalina27/credit-card-fraud-detection" target="_blank" rel="noopener">View the fraud model on GitHub</a>
         </article>
@@ -108,8 +109,8 @@
         <article class="project card">
             <div class="media thumb"><svg viewBox="0 0 280 180" aria-hidden="true"><rect x="62" y="80" width="116" height="78" rx="10" fill="#fff" stroke="#0f2445" stroke-width="4"/><path d="M86 80V62a34 34 0 0 1 68 0v18" fill="none" stroke="#0f2445" stroke-width="7"/><circle cx="120" cy="113" r="9" fill="#0f2445"/><path d="M120 120v16" stroke="#0f2445" stroke-width="6" stroke-linecap="round"/><rect x="200" y="132" width="10" height="26" rx="2" fill="#0b5fc4"/><rect x="214" y="116" width="10" height="42" rx="2" fill="#0b5fc4"/><rect x="228" y="98" width="10" height="60" rx="2" fill="#a9c3e6"/></svg></div>
             <h3>Password Strength Analyzer</h3>
-            <p>Checks a password's length and mix of characters, rates it weak, medium or strong, and says what to add to improve it.</p>
-            <ul class="chips" aria-label="Built with"><li>Python</li><li>regular expressions</li></ul>
+            <p>Estimates how hard a password is to guess. It spots common passwords, dictionary words, keyboard runs and swaps such as p@ssw0rd, explains what is weak and suggests a fix. It can also check known breaches without sending the password.</p>
+            <ul class="chips" aria-label="Built with"><li>Python</li><li>JavaScript</li><li>Have I Been Pwned API</li></ul>
             <a href="https://github.com/Debalina27/password_strength_analyzer" target="_blank" rel="noopener">View the analyzer on GitHub</a>
         </article>
 

@@ -155,14 +155,13 @@ main { min-height: 100vh; padding: 2.5rem 0 4rem; }
 .demo[data-level="high"] { --level: var(--high); }
 .demo[data-level="critical"] { --level: var(--critical); }
 .demo h4 { margin-bottom: 0.5rem; font-size: 1.3rem; font-weight: 700; }
-.meter { display: grid; grid-template-columns: repeat(11, 1fr); gap: 4px; margin-top: 1.5rem; }
+.meter { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; margin-top: 1.5rem; }
 .meter span { height: 2.75rem; background: #cfdcec; }
 .meter span.on { background: var(--level); }
-.scale { display: grid; grid-template-columns: repeat(11, 1fr); gap: 4px; margin-top: 0.4rem; color: var(--muted); font-size: 0.875rem; }
+.scale { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; margin-top: 0.4rem; color: var(--muted); font-size: 0.875rem; }
 .scale span { white-space: nowrap; }
 .scale span:nth-child(1) { grid-column: 5 / 8; }
-.scale span:nth-child(2) { grid-column: 8 / 10; }
-.scale span:nth-child(3) { grid-column: 10 / 12; text-align: right; }
+.scale span:nth-child(2) { grid-column: 8 / 11; }
 .verdict { min-height: 1.5em; margin: 1.1rem 0; color: var(--level); font-size: 1.125rem; font-weight: 600; line-height: 1.5; }
 .demo[data-level="none"] .verdict { color: var(--ink); }
 .demo-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }

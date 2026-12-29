@@ -85,21 +85,23 @@ if (reduceMotion) {
 }
 
 // Brute-force demo: same rule as detector.py in Windows-BruteForce-Detector.
-// 5+ failures within 5 minutes = medium, 8+ = high, 11+ = critical.
+// 5+ failures within 5 minutes = medium, 8+ = high.
+// A login that succeeds within an hour of those failures = critical.
 const WINDOW_MS = 5 * 60 * 1000;
-const SLOTS = 11;
+const SUCCESS_WINDOW_MS = 60 * 60 * 1000;
+const SLOTS = 10;
 
 const demo = document.getElementById("demo");
 const meter = document.getElementById("meter");
 const verdict = document.getElementById("verdict");
 let failures = [];
+let loggedIn = false;
 
 for (let i = 0; i < SLOTS; i++) {
     meter.appendChild(document.createElement("span"));
 }
 
 function severity(count) {
-    if (count >= 11) return "critical";
     if (count >= 8) return "high";
     if (count >= 5) return "medium";
     return "none";
@@ -107,13 +109,18 @@ function severity(count) {
 
 function render() {
     const count = failures.length;
-    const level = severity(count);
+    const attacked = severity(count) !== "none";
+    const level = loggedIn && attacked ? "critical" : severity(count);
     const logins = count === 1 ? "1 failed login" : count + " failed logins";
 
     demo.dataset.level = level;
     Array.from(meter.children).forEach((slot, i) => slot.classList.toggle("on", i < count));
 
-    if (count === 0) {
+    if (loggedIn) {
+        verdict.textContent = attacked
+            ? "CRITICAL alert: a login worked after " + logins + ". The account may be compromised."
+            : "Logged in. Too few failures before it to raise an alert.";
+    } else if (count === 0) {
         verdict.textContent = "No failed logins yet.";
     } else if (level === "none") {
         verdict.textContent = logins + ". Below the threshold, so no alert.";
@@ -124,13 +131,23 @@ function render() {
 
 document.getElementById("fail").addEventListener("click", () => {
     const now = Date.now();
+    if (loggedIn) failures = [];
+    loggedIn = false;
     failures = failures.filter(time => now - time <= WINDOW_MS);
     failures.push(now);
     render();
 });
 
+document.getElementById("succeed").addEventListener("click", () => {
+    const last = failures[failures.length - 1];
+    if (last && Date.now() - last > SUCCESS_WINDOW_MS) failures = [];
+    loggedIn = true;
+    render();
+});
+
 document.getElementById("reset").addEventListener("click", () => {
     failures = [];
+    loggedIn = false;
     render();
 });
 
