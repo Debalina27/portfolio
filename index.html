@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>Debalina Das | Cybersecurity portfolio</title>
+    <meta name="description" content="Debalina Das is a computer science student in Kolkata working in vulnerability assessment and security operations. Projects, experience and certificates.">
+    <meta property="og:title" content="Debalina Das | Cybersecurity portfolio">
+    <meta property="og:description" content="Vulnerability assessment, log analysis and Python security tools.">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2338bdf8'/%3E%3Cpath d='M10 7h6a9 9 0 0 1 0 18h-6z' fill='%230c1c38'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<canvas id="network" aria-hidden="true"></canvas>
+
+<div class="layout">
+
+    <nav class="side left" aria-label="Work">
+        <a href="#projects" data-panel="projects"><span>Projects</span><small>Eight builds, four on GitHub</small></a>
+        <a href="#experience" data-panel="experience"><span>Experience</span><small>VAPT internship</small></a>
+        <a href="#skills" data-panel="skills"><span>Skills</span><small>Tools and methods</small></a>
+    </nav>
+
+    <main>
+        <header class="profile">
+            <a class="photo" href="#home" data-panel="home" aria-label="Debalina Das, back to profile">
+                <!-- To change the photo, replace assets/photo.jpg with your own (square works best) -->
+                <img src="assets/photo.jpg" width="640" height="640" alt="Portrait of Debalina Das">
+                <svg viewBox="0 0 100 100" aria-hidden="true"><circle class="track" cx="50" cy="50" r="48.5"/><circle class="ring" id="ring" cx="50" cy="50" r="48.5" pathLength="100"/></svg>
+            </a>
+            <h1>Debalina Das</h1>
+            <p class="role"><span class="visually-hidden">Aspiring SOC, VAPT and cybersecurity analyst</span><span aria-hidden="true">Aspiring <span id="role">SOC Analyst</span></span></p>
+        </header>
+
+        <section class="panel home" id="home" aria-label="Profile">
+            <p class="summary" id="summary">I am a final-year computer science student who tests web applications for vulnerabilities and builds Python tools that spot attacks in logs. I have worked on VAPT as an intern and on SIEM, threat detection and incident response in labs. I am looking for an entry-level role as a cybersecurity, SOC or VAPT analyst.</p>
+            <dl class="stats">
+                <div><dt>Top <span class="count" data-from="99" data-to="3">3</span>%</dt><dd>on TryHackMe</dd></div>
+                <div><dt><span class="count" data-to="120">120</span>+</dt><dd>TryHackMe rooms</dd></div>
+                <div><dt><span class="count" data-to="8.59" data-decimals="2">8.59</span></dt><dd>CGPA</dd></div>
+                <div><dt><span class="count" data-to="9">9</span></dt><dd>certificates</dd></div>
+            </dl>
+            <p class="links">
+                <a class="button" href="#projects" data-panel="projects">See my projects</a>
+                <a href="https://github.com/Debalina27" target="_blank" rel="noopener">GitHub</a>
+                <a href="https://linkedin.com/in/debalina-das-0aab262a8" target="_blank" rel="noopener">LinkedIn</a>
+                <a href="https://tryhackme.com/p/Debsec" target="_blank" rel="noopener">TryHackMe</a>
+            </p>
+        </section>
+
+<section class="panel" id="projects">
+    <h2 tabindex="-1">Projects</h2>
+    <div class="content">
+
+        <article class="project featured">
+            <img src="assets/detector-dashboard.webp" width="1200" height="752" alt="Detector dashboard after a scan: 4 failed logins, 1 targeted account, 1 source IP and no incidents, because the count was below the threshold.">
+            <h3>Windows Brute-Force Detector</h3>
+            <p>Reads failed logins (Event ID 4625) from the Windows Security log and flags repeated attempts on the same account from the same IP address, the pattern MITRE ATT&amp;CK lists as T1110. Each incident is graded medium, high or critical and shown on a Streamlit dashboard, with JSON and CSV reports.</p>
+            <ul class="chips" aria-label="Built with"><li>Python</li><li>Streamlit</li><li>Pandas</li><li>Windows Event Logs</li></ul>
+            <a href="https://github.com/Debalina27/Windows-BruteForce-Detector" target="_blank" rel="noopener">View the detector on GitHub</a>
+<div class="demo" id="demo" data-level="none">
+        <h4>Try the detection rule</h4>
+        <p>Five failed logins in five minutes raises an alert. Keep failing and it gets worse.</p>
+        <div class="meter" id="meter" aria-hidden="true"></div>
+        <div class="scale" aria-hidden="true"><span>5 Medium</span><span>8 High</span><span>11 Critical</span></div>
+        <p class="verdict" id="verdict" role="status">No failed logins yet.</p>
+        <div class="demo-actions">
+            <button type="button" id="fail">Fail a login</button>
+            <button type="button" id="reset" class="quiet">Start over</button>
+        </div>
+        <p class="note">A simulation in your browser. It uses the same thresholds as the real tool.</p>
+    </div>
+        </article>
+
+        <div class="cards">
+        <article class="project card">
+            <div class="media thumb"><svg viewBox="0 0 280 180" aria-hidden="true">
+                <g stroke="#a9c3e6" stroke-width="4"><path d="M70 60L140 90M140 90L210 50M140 90L120 150M140 90L215 130M70 60L50 125M50 125L120 150M210 50L215 130"/></g>
+                <g fill="#fff" stroke="#0f2445" stroke-width="4"><circle cx="70" cy="60" r="14"/><circle cx="210" cy="50" r="14"/><circle cx="50" cy="125" r="12"/><circle cx="120" cy="150" r="12"/><circle cx="215" cy="130" r="14"/></g>
+                <circle cx="140" cy="90" r="20" fill="#0b5fc4"/>
+            </svg></div>
+            <h3>TRACE: Explainable Credit Risk for Thin-File Borrowers</h3>
+            <p>An explainable deep learning model that scores credit risk for borrowers with little credit history. Built on DGraphFin, a dataset of real borrowers and the links between them, it scores each borrower from their own profile and their connections. It also shows who gains or loses when those links are used, and gives scores on a 300 to 900 scale with a loan-decision cut-off.</p>
+            <ul class="chips" aria-label="Built with"><li>Python</li><li>Deep learning</li><li>Network analysis</li><li>Explainable AI</li><li>DGraphFin</li></ul>
+            <a href="https://github.com/Debalina27/TRACE-credit-risk" target="_blank" rel="noopener">View TRACE on GitHub</a>
+        </article>
+
+        <article class="project card">
+            <div class="media thumb"><svg viewBox="0 0 280 180" aria-hidden="true"><rect x="40" y="38" width="160" height="104" rx="8" fill="#fff" stroke="#0f2445" stroke-width="4"/><path d="M40 60h160" stroke="#0f2445" stroke-width="4"/><circle cx="54" cy="49" r="3.5" fill="#0f2445"/><circle cx="66" cy="49" r="3.5" fill="#0f2445"/><path d="M58 80h70M58 96h50M58 112h60" stroke="#a9c3e6" stroke-width="7" stroke-linecap="round"/><circle cx="168" cy="118" r="26" fill="#fff" stroke="#0b5fc4" stroke-width="7"/><path d="M187 137l22 22" stroke="#0b5fc4" stroke-width="9" stroke-linecap="round"/></svg></div>
+            <h3>Web Vulnerability Scanner</h3>
+            <p>A command-line scanner for sites you have permission to test. It checks for five key security headers, HTTPS redirects, server details being leaked and exposed files or directories, runs an Nmap scan, and writes the findings to HTML and text reports.</p>
+            <ul class="chips" aria-label="Built with"><li>Python</li><li>Nmap</li><li>HTTP/HTTPS</li></ul>
+            <a href="https://github.com/Debalina27/web-vulnerability-scanner" target="_blank" rel="noopener">View the scanner on GitHub</a>
+        </article>
+
+        <article class="project card">
+            <div class="media"><img src="assets/fraud-curve.webp" width="800" height="633" alt="Precision-recall curve from the fraud model's test set, average precision 0.751."></div>
+            <h3>Credit Card Fraud Detection</h3>
+            <p>A Random Forest model built on about 100,000 transactions, split by date so it is always tested on later data. On the 14,999-transaction test set it caught 388 of 536 frauds, with 301 false alarms (ROC-AUC 0.95).</p>
+            <ul class="chips" aria-label="Built with"><li>Python</li><li>Random Forest</li><li>feature engineering</li></ul>
+            <a href="https://github.com/Debalina27/credit-card-fraud-detection" target="_blank" rel="noopener">View the fraud model on GitHub</a>
+        </article>
+
+        <article class="project card">
+            <div class="media thumb"><svg viewBox="0 0 280 180" aria-hidden="true"><rect x="62" y="80" width="116" height="78" rx="10" fill="#fff" stroke="#0f2445" stroke-width="4"/><path d="M86 80V62a34 34 0 0 1 68 0v18" fill="none" stroke="#0f2445" stroke-width="7"/><circle cx="120" cy="113" r="9" fill="#0f2445"/><path d="M120 120v16" stroke="#0f2445" stroke-width="6" stroke-linecap="round"/><rect x="200" y="132" width="10" height="26" rx="2" fill="#0b5fc4"/><rect x="214" y="116" width="10" height="42" rx="2" fill="#0b5fc4"/><rect x="228" y="98" width="10" height="60" rx="2" fill="#a9c3e6"/></svg></div>
+            <h3>Password Strength Analyzer</h3>
+            <p>Checks a password's length and mix of characters, rates it weak, medium or strong, and says what to add to improve it.</p>
+            <ul class="chips" aria-label="Built with"><li>Python</li><li>regular expressions</li></ul>
+            <a href="https://github.com/Debalina27/password_strength_analyzer" target="_blank" rel="noopener">View the analyzer on GitHub</a>
+        </article>
+
+        <article class="project card">
+            <div class="media"><img src="assets/fire-safety.webp" width="809" height="486" alt="Working prototype on a board: Arduino, relay modules and sensors, with a flame lit near the flame sensor."></div>
+            <h3>Smart LPG Gas Leak and Fire Safety System</h3>
+            <p>A low-cost safety kit for homes and kitchens, built with team TechNomads for Technothon. When the gas sensor smells LPG, it sounds a buzzer, turns on a red LED and starts an exhaust fan. When the flame sensor sees fire, a servo turns the sprinkler toward the fire and a pump sprays water.</p>
+            <ul class="chips" aria-label="Built with"><li>Arduino UNO</li><li>MQ2 gas sensor</li><li>Flame sensor</li><li>Servo</li><li>Relays</li></ul>
+        </article>
+
+        <article class="project card">
+            <div class="media thumb"><svg viewBox="0 0 280 180" aria-hidden="true"><path d="M120 26l70 24v46c0 42-30 66-70 80-40-14-70-38-70-80V50z" fill="#fff" stroke="#0f2445" stroke-width="4"/><path d="M70 104h26l10-24 16 46 12-30 8 8h28" fill="none" stroke="#0b5fc4" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/></svg></div>
+            <h3>Wazuh SIEM Lab</h3>
+            <p>Deployed a Wazuh agent, then reviewed endpoint security events, authentication logs and alerts in the Wazuh dashboard.</p>
+            <ul class="chips" aria-label="Built with"><li>Wazuh</li><li>log analysis</li></ul>
+        </article>
+
+        <article class="project card">
+            <div class="media thumb"><svg viewBox="0 0 280 180" aria-hidden="true"><path d="M120 30c26 36 44 60 44 84a44 44 0 0 1-88 0c0-24 18-48 44-84z" fill="#fff" stroke="#0f2445" stroke-width="4"/><path d="M92 120c10-8 18 8 28 0s18 8 28 0" fill="none" stroke="#0b5fc4" stroke-width="6" stroke-linecap="round"/><path d="M186 60a22 22 0 0 1 22 22M186 40a42 42 0 0 1 42 42" fill="none" stroke="#a9c3e6" stroke-width="6" stroke-linecap="round"/></svg></div>
+            <h3>IoT Water Quality Monitoring</h3>
+            <p>An ESP32-based system that monitors water parameters in real time.</p>
+            <ul class="chips" aria-label="Built with"><li>ESP32</li><li>sensors</li></ul>
+        </article>
+        </div>
+    </div>
+</section>
+
+<section class="panel" id="experience">
+    <h2 tabindex="-1">Experience</h2>
+    <div class="content">
+        <h3>Cybersecurity Intern, UptoSkills</h3>
+        <p class="when">June to September 2026</p>
+        <ul>
+            <li>Carried out vulnerability assessment and penetration testing on authorized websites.</li>
+            <li>Tested web applications and networks with Burp Suite Professional, OWASP ZAP, Nuclei, Metasploit, SQLMap, Nmap and Nikto.</li>
+            <li>Found and documented SQL injection, cross-site scripting, authentication issues, directory exposure and security misconfigurations.</li>
+            <li>Wrote up findings with recommended fixes, staying within the authorized scope.</li>
+        </ul>
+    </div>
+</section>
+
+<section class="panel" id="skills">
+    <h2 tabindex="-1">Skills</h2>
+    <dl class="content skills">
+        <div><dt>Security operations</dt><dd>Log analysis, SIEM concepts, security monitoring, alert triage, false-positive analysis, threat detection, incident response and documentation, malware analysis</dd></div>
+        <div><dt>SIEM</dt><dd>Splunk, ELK Stack, Wazuh</dd></div>
+        <div><dt>Security testing</dt><dd>VAPT, web application security, network security, OWASP Top 10</dd></div>
+        <div><dt>Tools</dt><dd>Burp Suite Professional, OWASP ZAP, Nmap, Wireshark, SQLMap, Nikto, Metasploit Framework, Nuclei</dd></div>
+        <div><dt>Reconnaissance</dt><dd>Amass, Recon-ng, Gobuster, FFUF, WHOIS, DNS enumeration, Google dorking</dd></div>
+        <div><dt>Frameworks</dt><dd>NIST CSF, MITRE ATT&amp;CK</dd></div>
+        <div><dt>Networking</dt><dd>TCP/IP, DNS, HTTP/HTTPS, ports and protocols, traffic analysis</dd></div>
+        <div><dt>Programming and databases</dt><dd>Python, SQL, Microsoft SQL Server, C, C++, JavaScript</dd></div>
+        <div><dt>Platforms</dt><dd>Kali Linux, Linux, Ubuntu, Windows, PortSwigger Web Security Academy</dd></div>
+        <div><dt>Languages</dt><dd>English, Bengali, Hindi</dd></div>
+    </dl>
+</section>
+
+<section class="panel" id="certificates">
+    <h2 tabindex="-1">Certificates</h2>
+    <div class="content">
+        <ul class="rows">
+            <li><div><h3>TryHackMe</h3><p>Top 3%, with more than 120 rooms completed</p></div><a href="https://tryhackme.com/p/Debsec" target="_blank" rel="noopener">View profile</a></li>
+            <li><div><h3>Pre Security learning path</h3><p>TryHackMe, September 2026. About 19 hours</p></div><a href="https://tryhackme.com/certificate/THM-UMKOTKAYXA" target="_blank" rel="noopener" aria-label="View Pre Security certificate">View certificate</a></li>
+            <li><div><h3>Google Cybersecurity Professional Certificate</h3><p>Coursera, 2026</p></div><a href="https://www.credly.com/badges/cacf50b2-b522-4770-b971-59944bbf43be/public_url" target="_blank" rel="noopener" aria-label="View Google Cybersecurity credential">View credential</a></li>
+            <li><div><h3>Introduction to Cybersecurity</h3><p>Cisco Networking Academy, June 2026</p></div><a href="https://www.credly.com/badges/3a1d0fe8-5e36-4ed4-8625-33c7d396237b" target="_blank" rel="noopener" aria-label="View Cisco Introduction to Cybersecurity badge">View badge</a></li>
+            <li><div><h3>Cyber Security and Privacy</h3><p>NPTEL, IIT Madras, 2026. Elite, 72%</p></div><a href="https://drive.google.com/file/d/1D8XmP66_662IWsI-aNLKoHqTzgU3pv8T/view?usp=drivesdk" target="_blank" rel="noopener" aria-label="View Cyber Security and Privacy credential">View credential</a></li>
+            <li><div><h3>Palo Alto Cybersecurity Virtual Internship</h3><p>AICTE EduSkills with Palo Alto Networks. 8 weeks, April to June 2026, grade O (Outstanding)</p></div><a href="https://certificate.eduskillsfoundation.org/verify/424bb39b15524dae7b00/424bb39b15524dae7b00" target="_blank" rel="noopener" aria-label="View Palo Alto internship credential">View credential</a></li>
+            <li><div><h3>Ethical Hacking Virtual Internship</h3><p>AICTE EduSkills. 10 weeks, October to December 2025, grade O (Outstanding)</p></div><a href="https://aictecert.eduskillsfoundation.org/pages/home/verify.php?cert=839ce8ea88995b8a2e1bb8cf27550989" target="_blank" rel="noopener" aria-label="View Ethical Hacking internship credential">View credential</a></li>
+        </ul>
+        <p class="also">Also completed: Data Science and AI (IBM) and The Joy of Computing using Python (NPTEL).</p>
+    </div>
+</section>
+
+<section class="panel" id="education">
+    <h2 tabindex="-1">Education</h2>
+    <div class="content">
+        <h3>B.Tech in Computer Science and Engineering</h3>
+        <p>Techno India University, Kolkata. CGPA 8.59</p>
+        <p class="when">September 2023 to May 2027</p>
+        <ul class="rows school">
+            <li><div><h3>Higher Secondary</h3><p>Jalchak Nateswari Netaji Vidyayatan (H.S.). 79%</p></div><span class="when">2023</span></li>
+            <li><div><h3>Secondary</h3><p>Bhemua R.T. Girls High School. 92.4%</p></div><span class="when">2021</span></li>
+        </ul>
+    </div>
+</section>
+
+<section class="panel" id="contact">
+    <h2 tabindex="-1">Contact</h2>
+    <div class="content">
+        <p>Hiring for a security role, or have a question about a project? Email me.</p>
+        <p class="email"><a href="mailto:dasdebalina604@gmail.com">dasdebalina604@gmail.com</a></p>
+        <button type="button" id="copy" data-email="dasdebalina604@gmail.com">Copy email address</button>
+        <span id="copied" role="status"></span>
+        <p class="links">
+            <a href="https://linkedin.com/in/debalina-das-0aab262a8" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="https://github.com/Debalina27" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://tryhackme.com/p/Debsec" target="_blank" rel="noopener">TryHackMe</a>
+        </p>
+    </div>
+</section>
+    </main>
+
+    <nav class="side right" aria-label="Background and contact">
+        <a href="#certificates" data-panel="certificates"><span>Certificates</span><small>Google, Cisco and more</small></a>
+        <a href="#education" data-panel="education"><span>Education</span><small>B.Tech, CGPA 8.59</small></a>
+        <a href="#contact" data-panel="contact"><span>Contact</span><small>Email and profiles</small></a>
+    </nav>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
